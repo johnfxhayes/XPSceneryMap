@@ -139,7 +139,7 @@ def scan(xplane_root: Path) -> dict:
 
     for source, resolved in iter_disk_packs(custom, shortcuts):
         if resolved is not None and resolved.exists():
-            resolved = Path(os.path.realpath(resolved))
+            resolved = real_path(resolved)
         if resolved is None:
             key = path_key(source)
             if key in seen:
@@ -282,7 +282,7 @@ def resolve_scenery_path(raw: str, xplane_root: Path, shortcuts: dict[str, Path]
             path = alias
 
     if path.exists():
-        path = Path(os.path.realpath(path))
+        path = real_path(path)
     return path
 
 
@@ -319,7 +319,7 @@ def read_alias_target(path: Path) -> Path | None:
         return None
     if path.is_symlink():
         try:
-            resolved = Path(os.path.realpath(path))
+            resolved = real_path(path)
         except OSError:
             return None
         return resolved if resolved.is_dir() else None
@@ -455,6 +455,15 @@ def parse_apt_dat(path: Path) -> tuple[list[dict], bool]:
     else:
         close()
     return airports, exceeded
+
+
+def real_path(path) -> Path:
+    """realpath, or the plain absolute path when Windows cannot resolve the
+    volume (e.g. OrthoStream's virtual-drive junctions raise WinError 1005)."""
+    try:
+        return Path(os.path.realpath(path))
+    except OSError:
+        return Path(os.path.abspath(path))
 
 
 def path_key(path: Path) -> str:
@@ -865,7 +874,7 @@ def iter_disk_packs(custom_scenery: Path, shortcuts: dict[str, Path]):
                 yield source, shortcuts.get(path_key(source))
                 continue
             if entry.is_dir(follow_symlinks=True):
-                yield source, Path(os.path.realpath(source))
+                yield source, real_path(source)
                 continue
             try:
                 linked = entry.is_symlink()
