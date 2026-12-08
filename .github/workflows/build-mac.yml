@@ -28,10 +28,10 @@ jobs:
         run: pyinstaller --noconfirm XPSceneryMap.spec
 
       - name: Zip the app
-        run: ditto -c -k --keepParent dist/XPSceneryMap.app XPSceneryMap-Mac-1.1.zip
+        run: ditto -c -k --keepParent dist/XPSceneryMap.app XPSceneryMap-Mac-1.1.1.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: XPSceneryMap-Mac-1.1
-          path: mac/1.1/XPSceneryMap-Mac-1.1.zip
+          name: XPSceneryMap-Mac-1.1.1
+          path: mac/1.1/XPSceneryMap-Mac-1.1.1.zip
           if-no-files-found: error
