@@ -59,8 +59,8 @@ app = BUNDLE(
     info_plist={
         'CFBundleName': 'X-Plane Scenery Map',
         'CFBundleDisplayName': 'X-Plane Scenery Map',
-        'CFBundleShortVersionString': '1.1',
-        'CFBundleVersion': '1.1',
+        'CFBundleShortVersionString': '1.1.1',
+        'CFBundleVersion': '1.1.1',
         'NSHighResolutionCapable': True,
     },
 )
